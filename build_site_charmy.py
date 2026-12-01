@@ -167,6 +167,7 @@ w('404.html',head("Página não encontrada | Charmy","Esta página não existe. 
 w('style.css',CSS)
 w('robots.txt',f"User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n")
 w('.nojekyll',"")
+w('CNAME',DOM.split('://',1)[1]+"\n")   # domínio próprio no GitHub Pages
 hoje=datetime.date.today().isoformat()
 urls=[DOM+"/"]+[f'{DOM}/{p["slug"]}.html' for p in pages]
 w('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{u}</loc><lastmod>{hoje}</lastmod></url>\n" for u in urls)+'</urlset>\n')

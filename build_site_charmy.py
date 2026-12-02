@@ -6,6 +6,7 @@ GSC=""                            # código do Google Search Console (meta tag),
 # ===============================================
 WA_LINK=f"https://wa.me/{WA}?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20da%20Charmy"
 IG="https://www.instagram.com/charmy.br/"
+NAME="Charmy - Charm Bar e Experiências"   # igual ao nome do Perfil da Empresa no Google
 OUT=os.path.dirname(os.path.abspath(__file__))
 def w(name,text):
     # sempre UTF-8: sem isso o Windows grava em cp1252 e quebra acentos e o "✦"
@@ -105,7 +106,7 @@ footer{padding:32px 0;font-size:14px;color:var(--muted);border-top:1px solid var
 .nav ul{order:3;width:100%;overflow-x:auto;white-space:nowrap;gap:16px;padding-bottom:4px;scrollbar-width:none}.nav ul::-webkit-scrollbar{display:none}}"""
 
 def schema_org():
-    return {"@context":"https://schema.org","@type":"LocalBusiness","name":"Charmy","description":"Charm Bar, Keychain Bar e oficinas de bedazzling para eventos corporativos, ativações de marca e festas.",
+    return {"@context":"https://schema.org","@type":"LocalBusiness","name":NAME,"alternateName":"Charmy","description":"Charm Bar, Keychain Bar e oficinas de bedazzling para eventos corporativos, ativações de marca e festas.",
       "url":DOM,"image":f"{DOM}/img/estacao-pedrarias.webp","logo":f"{DOM}/img/logo.png","telephone":"+"+WA,
       "areaServed":["São Paulo","Grande São Paulo","Campinas"],"address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},
       "sameAs":[IG],"priceRange":"R$ 60 - R$ 120 por pessoa"}
@@ -116,7 +117,7 @@ def head(title,desc,path,extra="",img="estacao-pedrarias",robots=""):
     rob=f'<meta name="robots" content="{robots}">' if robots else ""
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{url}">{gsc}{rob}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Charmy"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{DOM}/img/{img}.webp"><meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{DOM}/img/{img}.webp"><meta property="og:locale" content="pt_BR">
 <link rel="icon" href="img/logo.png"><link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{json.dumps(schema_org(),ensure_ascii=False)}</script>{extra}</head><body>"""
 
@@ -125,7 +126,7 @@ def nav():
     return f'<header><div class="wrap nav"><a href="index.html"><img src="img/logo.png" alt="Charmy" width="52" height="52"></a><ul>{items}</ul><a class="btn" href="{WA_LINK}">Orçamento</a></div></header><main>'
 def foot():
     links=" · ".join(f'<a href="{p["slug"]}.html">{p["nav"]}</a>' for p in pages)
-    return f'''</main><footer><div class="wrap"><span>© 2026 Charmy · DIY &amp; personalização · São Paulo/SP</span><span>{links} · <a href="{IG}">@charmy.br</a></span></div></footer>
+    return f'''</main><footer><div class="wrap"><span>© 2026 {NAME} · São Paulo/SP</span><span>{links} · <a href="{IG}">@charmy.br</a></span></div></footer>
 <a class="wa" href="{WA_LINK}" aria-label="Falar no WhatsApp">WhatsApp</a></body></html>'''
 def cta():
     return f'<section><div class="wrap"><div class="cta"><h2>Vamos montar a sua Charm Bar?</h2><p>Envie a data, o local e o número de participantes. Respondemos com o orçamento.</p><a class="btn" href="{WA_LINK}">Pedir orçamento no WhatsApp</a></div></div></section>'
